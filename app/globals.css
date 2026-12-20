@@ -5,128 +5,271 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-foreground: var(--terracotta-foreground);
+  --color-iron-deep: var(--iron-deep);
+  --color-iron-deep-foreground: var(--iron-deep-foreground);
+  --color-stone-surface: var(--stone-surface);
+  --color-copper: var(--copper);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+  /* Architectural Trade Depot — Warm Concrete Stone + Graphite Iron + Kiln Terracotta */
+  --background: oklch(0.968 0.006 85);
+  --foreground: oklch(0.19 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.19 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0.01 250);
+
+  --primary: oklch(0.22 0.012 250);
+  --primary-foreground: oklch(0.985 0.004 85);
+
+  --terracotta: oklch(0.575 0.175 35);
+  --terracotta-foreground: oklch(0.99 0.004 85);
+  --iron-deep: oklch(0.17 0.01 250);
+  --iron-deep-foreground: oklch(0.97 0.004 85);
+  --stone-surface: oklch(0.932 0.009 82);
+  --copper: oklch(0.58 0.115 65);
+
+  --secondary: oklch(0.925 0.009 82);
+  --secondary-foreground: oklch(0.22 0.012 250);
+  --muted: oklch(0.938 0.007 82);
+  --muted-foreground: oklch(0.45 0.014 250);
+  --accent: oklch(0.918 0.014 60);
+  --accent-foreground: oklch(0.2 0.014 250);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.875 0.01 82);
+  --input: oklch(0.86 0.01 82);
+  --ring: oklch(0.575 0.175 35);
+
+  --chart-1: oklch(0.575 0.175 35);
+  --chart-2: oklch(0.22 0.012 250);
+  --chart-3: oklch(0.58 0.115 65);
+  --chart-4: oklch(0.46 0.04 220);
+  --chart-5: oklch(0.7 0.11 55);
+
+  --radius: 0.45rem;
+
+  /* Large-Screen ("Larger Vision") Fluid Design Tokens */
+  --container-max: 90rem;
+  --container-gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --section-space: clamp(4.25rem, 6.2vw, 7rem);
+  --section-space-sm: clamp(2.75rem, 4.2vw, 4.5rem);
+
+  --sidebar: oklch(0.98 0.004 85);
+  --sidebar-foreground: oklch(0.19 0.01 250);
+  --sidebar-primary: oklch(0.22 0.012 250);
+  --sidebar-primary-foreground: oklch(0.985 0.004 85);
+  --sidebar-accent: oklch(0.932 0.009 82);
+  --sidebar-accent-foreground: oklch(0.22 0.012 250);
+  --sidebar-border: oklch(0.875 0.01 82);
+  --sidebar-ring: oklch(0.575 0.175 35);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.145 0.008 250);
+  --foreground: oklch(0.96 0.005 85);
+  --card: oklch(0.19 0.01 250);
+  --card-foreground: oklch(0.96 0.005 85);
+  --popover: oklch(0.19 0.01 250);
+  --popover-foreground: oklch(0.96 0.005 85);
+
+  --primary: oklch(0.655 0.175 35);
+  --primary-foreground: oklch(0.99 0.004 85);
+
+  --terracotta: oklch(0.655 0.175 35);
+  --terracotta-foreground: oklch(0.99 0.004 85);
+  --iron-deep: oklch(0.115 0.007 250);
+  --iron-deep-foreground: oklch(0.97 0.004 85);
+  --stone-surface: oklch(0.22 0.01 250);
+  --copper: oklch(0.71 0.125 65);
+
+  --secondary: oklch(0.24 0.011 250);
+  --secondary-foreground: oklch(0.95 0.005 85);
+  --muted: oklch(0.225 0.01 250);
+  --muted-foreground: oklch(0.71 0.012 85);
+  --accent: oklch(0.26 0.014 45);
+  --accent-foreground: oklch(0.96 0.005 85);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.655 0.175 35);
+
+  --chart-1: oklch(0.655 0.175 35);
+  --chart-2: oklch(0.71 0.125 65);
+  --chart-3: oklch(0.62 0.08 210);
+  --chart-4: oklch(0.75 0.04 250);
+  --chart-5: oklch(0.82 0.12 70);
+
+  --sidebar: oklch(0.175 0.01 250);
+  --sidebar-foreground: oklch(0.96 0.005 85);
+  --sidebar-primary: oklch(0.655 0.175 35);
+  --sidebar-primary-foreground: oklch(0.99 0.004 85);
+  --sidebar-accent: oklch(0.24 0.011 250);
+  --sidebar-accent-foreground: oklch(0.96 0.005 85);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.655 0.175 35);
+}
+
+@media (min-width: 1680px) {
+  :root {
+    --container-max: 97.5rem;
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
-    }
+  }
+
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
+    font-size: 16px;
+  }
+
+  /* Gentle proportional upscaling on large desktop & 2K/4K displays */
+  @media (min-width: 1536px) {
+    html {
+      font-size: 17px;
     }
+  }
+
+  @media (min-width: 1920px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+  }
+
+  .section-pad {
+    padding-block: var(--section-space);
+  }
+
+  .section-pad-sm {
+    padding-block: var(--section-space-sm);
+  }
+
+  .type-display {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 4.2vw, 4.65rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .type-h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 3.3vw, 3.7rem);
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  .type-h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.7rem, 2.45vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .type-h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.45vw, 1.625rem);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .type-lead {
+    font-size: clamp(1.0625rem, 1.15vw, 1.25rem);
+    line-height: 1.62;
+  }
+
+  .type-body {
+    font-size: clamp(0.975rem, 0.96vw, 1.08rem);
+    line-height: 1.68;
+  }
+
+  .type-eyebrow {
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 0.78vw, 0.8125rem);
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
 }

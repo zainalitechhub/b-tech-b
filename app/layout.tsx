@@ -1,29 +1,125 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import { JetBrains_Mono, Manrope, Space_Grotesk } from "next/font/google"
+import type { Metadata } from "next"
+
+import { SiteChrome } from "@/components/layout/site-chrome"
+import { SiteFooter } from "@/components/layout/site-footer"
+import { SiteHeader } from "@/components/layout/site-header"
+import { ThemeProvider } from "@/components/theme-provider"
+import { getCmsSnapshot } from "@/lib/cms/db"
+import { cn } from "@/lib/utils"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
+export const revalidate = 3600
 
-const fontMono = Geist_Mono({
+const fontSans = Manrope({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
 })
 
-export default function RootLayout({
+const fontHeading = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
+})
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+})
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getCmsSnapshot()
+  return {
+    title: {
+      default: `${settings.name} | Hardware, Paints, Glazing & UK Trade Wholesale`,
+      template: `%s | ${settings.name}`,
+    },
+    description: settings.description,
+    keywords: [
+      "UK Hardware Wholesale",
+      "Paints and Coatings Wholesale",
+      "Glazing Supplies Staffordshire",
+      "Cannock Trade Depot",
+      "Non-specialised Wholesale UK",
+      settings.name,
+    ],
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const { settings, pages } = await getCmsSnapshot()
+
+  const visiblePages = pages
+    .filter((p) => p.visible)
+    .map((p) => ({ label: p.navLabel, href: p.slug }))
+
+  const addressLabel = `${settings.address.street}, ${settings.address.city} ${settings.address.postcode}`
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "font-sans antialiased",
+        fontSans.variable,
+        fontHeading.variable,
+        fontMono.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="flex min-h-svh flex-col bg-background text-foreground selection:bg-terracotta/25 selection:text-foreground">
+        <ThemeProvider defaultTheme="light">
+          <SiteChrome
+            header={
+              <SiteHeader
+                companyName={settings.name}
+                shortName={settings.shortName}
+                addressLabel={addressLabel}
+                companyNumber={settings.companyNumber}
+                sicCode={settings.sicCode}
+                hoursLabel={settings.contact.hours}
+                ctaLabel={settings.branding.headerCtaLabel}
+                ctaHref={settings.branding.headerCtaHref}
+                logoLightUrl={settings.branding.logoLightUrl}
+                logoDarkUrl={settings.branding.logoDarkUrl}
+                visiblePages={visiblePages}
+              />
+            }
+            footer={
+              <SiteFooter
+                companyName={settings.name}
+                shortName={settings.shortName}
+                companyNumber={settings.companyNumber}
+                sicCode={settings.sicCode}
+                addressFull={settings.address.full}
+                phone={settings.contact.phone}
+                email={settings.contact.email}
+                hours={settings.contact.hours}
+                footerStatement={settings.branding.footerStatement}
+                ctaLabel={settings.branding.footerCtaLabel}
+                ctaHref={settings.branding.footerCtaHref}
+                copyrightNote={settings.branding.copyrightNote}
+                logoLightUrl={settings.branding.logoLightUrl}
+                logoDarkUrl={settings.branding.logoDarkUrl}
+                visiblePages={visiblePages}
+                extraLinksTitle={settings.footerLinksTitle}
+                extraLinks={settings.footerLinks}
+                socials={settings.socials}
+              />
+            }
+          >
+            {children}
+          </SiteChrome>
+        </ThemeProvider>
       </body>
     </html>
   )
